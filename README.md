@@ -1,10 +1,85 @@
-# 圈外热门 · Outside the Circle
+# Outside the Circle · 圈外热门
+
+**A reverse recommendation feed.** A normal feed studies what you like and feeds you more of it, so your world shrinks. Outside the Circle studies what you completely ignore and feeds you exactly that, so your world grows.
+
+One story a day: something hot inside a niche community, not yet in the mainstream. The balance point is **strangeness × heat**, and neither may be zero — too familiar is boring, too strange is meaningless. Quality over quantity: if nothing qualifies, nothing is sent that day.
+
+[中文说明在下面](#圈外热门中文说明)
+
+## How it differs from a normal feed
+
+|  | Normal feed | Outside the Circle |
+| --- | --- | --- |
+| Optimizes for | Time spent | Surprise |
+| Profile it maintains | Your interests | Your non-interests (the blacklist *is* the profile) |
+| A like / feedback | Pulls recommendations closer | "Add to blacklist" closes that direction and pushes them further away |
+| Where it looks | Fields you follow | Everything outside the blacklist — no recommendation list |
+
+## The one check that matters most
+
+Both directions must pass. If either fails, the story is not sent:
+
+1. **For you:** it must sit outside your interests, outside your expertise, and outside anything you normally follow. Without AI, could you ever have seen this in your lifetime? If there is any chance you would have, it is rejected.
+2. **For the circle:** it must be genuinely hot in its own field — insiders are talking about it and care about it, not an obscure curiosity nobody cares about. Heat needs countable evidence: at least two independent sources, or clearly visible discussion volume in the circle's own community. One article alone is not heat.
+
+## Install
+
+This is an [Agent Skill](https://agentskills.io) (the open `SKILL.md` standard — works with Claude Code, Codex, and any agent that supports it).
+
+```bash
+# Option 1: install with skills.sh
+npx skills add michael19900715-pixel/outside-the-circle
+
+# Option 2: copy manually
+git clone https://github.com/michael19900715-pixel/outside-the-circle.git
+cp -r outside-the-circle/skills/outside-the-circle ~/.claude/skills/
+```
+
+Then ask your agent: **"Give me today's Outside the Circle."** For a daily story, put it on a schedule (the original runs at about 20:00 every day).
+
+Before first use, write everything you follow, know well, or are connected to into the blacklist (template in `skills/outside-the-circle/assets/blacklist.example.json`) — the sharper the blacklist, the further away the stories land.
+
+## One insider term per story
+
+Every story carries one professional term from that circle, closely tied to the story itself, with a short plain-language explanation anyone can follow — the weight of "moat" or "cigar butt" in value investing: one word that marks an insider. It must be real insider jargon directly related to the story, never a random domain word to fill the slot. You finish each story knowing what happened, plus one piece of that world's language.
+
+## Feedback loop
+
+- Say **"add to blacklist"**: that story's search keywords join the blacklist and that direction closes.
+- Say **"boring"**: the selection adjusts — field type, story quality, heat threshold.
+- Say **"interesting"**: noted, but it does not drift toward that field. Interesting is not an invitation to make it familiar; the next story still has to pass both directions of the check.
+
+## Repository layout
+
+```
+outside-the-circle/
+├── README.md
+├── LICENSE
+├── skills/
+│   └── outside-the-circle/
+│       ├── SKILL.md            # the skill itself (rules, check, format)
+│       └── assets/
+│           ├── blacklist.example.json
+│           └── seen.example.json
+└── examples/
+    └── sample-output.md        # what a real story looks like
+```
+
+## Origin
+
+Created in December 2026 by 晴天笑一笑 (Qingtian Xiaoyixiao) together with his AI partner Flora. It started from a circulating prompt — "write me an article every day, any topic, something you guess I don't know" — but AI-invented content can be useless, so it became real things happening in the real world: blacklist mode + genuinely hot inside the circle + not yet mainstream + one a day.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+# 圈外热门（中文说明）
 
 **一个反方向的推荐流。** 正向推荐研究你喜欢什么，就喂你更多同类，世界越喂越小；圈外热门研究你完全不关心什么，专挑那些喂你，世界越喂越大。
 
 每天一条：只在某个小圈子里热门、还没进公域的事。陌生度 × 热度，两个都不能是零——太熟悉会无聊，太陌生会无感，所以必须陌生、且在它自己的圈子里真热。宁缺毋滥，没够格的当天不发。
-
-> A reverse recommendation feed. A normal feed studies what you like and feeds you more of it, so your world shrinks. Outside the Circle studies what you completely ignore and feeds you exactly that — one story a day that is hot inside a niche community you never follow, and has not reached the mainstream yet.
 
 ## 它和普通推荐有什么不同
 
