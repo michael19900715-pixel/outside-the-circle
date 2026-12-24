@@ -1,0 +1,1 @@
+{"_说明":"去重与记录：每发一条追加一条。最近 14 天用过的领域不要再选；search_keywords 是反馈回路的关键——用户说加入黑名单时，靠它把关键词加进黑名单。","items":[{"date":"2026-12-21","field":"赛鸽拍卖","links":["https://example.com/source"],"search_keywords":["赛鸽拍卖","天空之珠","pigeon auction"],"title":"荷兰第八届天空之珠赛鸽拍卖"}]}
